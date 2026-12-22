@@ -6,7 +6,7 @@ import pytest
 import pandas as pd
 import numpy as np
 from datetime import datetime
-from core.models import Dataset, AnalysisResult, VisualizationConfig
+from eda_local.core.models import Dataset, AnalysisResult, VisualizationConfig
 
 
 class TestDataset:

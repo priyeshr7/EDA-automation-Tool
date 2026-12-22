@@ -6,7 +6,7 @@ import pytest
 import pandas as pd
 import numpy as np
 from unittest.mock import Mock, patch
-from utils.duplicate_ui import show_duplicate_analysis, show_duplicate_handler, show_advanced_duplicate_analysis
+from eda_local.utils.duplicate_ui import show_duplicate_analysis, show_duplicate_handler, show_advanced_duplicate_analysis
 
 
 class TestDuplicateUI:
@@ -23,7 +23,7 @@ class TestDuplicateUI:
         self.df_with_duplicates = pd.DataFrame({
             'id': [1, 2, 1, 3, 2],
             'name': ['A', 'B', 'A', 'C', 'B'],
-            'value': [10, 20, 30, 40, 50]
+            'value': [10, 20, 10, 40, 20]
         })
         
         self.df_partial_duplicates = pd.DataFrame({
@@ -39,7 +39,7 @@ class TestDuplicateUI:
         
         # This would normally be called in Streamlit context
         # We're testing the logic without the actual UI
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         duplicate_info = DataProcessor.detect_duplicates(self.df_no_duplicates)
         
@@ -53,10 +53,11 @@ class TestDuplicateUI:
     def test_show_duplicate_analysis_with_duplicates(self, mock_dataframe, mock_metric, mock_subheader):
         """Test duplicate analysis display with duplicates."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         duplicate_info = DataProcessor.detect_duplicates(self.df_with_duplicates)
         
+        assert 'error' not in duplicate_info
         assert duplicate_info['total_duplicates'] == 2
         assert duplicate_info['duplicate_percentage'] == 40.0
         assert len(duplicate_info['duplicate_rows']) == 4  # All rows involved in duplicates
@@ -65,7 +66,7 @@ class TestDuplicateUI:
     def test_duplicate_removal_logic(self):
         """Test the logic behind duplicate removal without UI."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         # Test keep='first'
         result_first = DataProcessor.remove_duplicates(self.df_with_duplicates, keep='first')
@@ -82,7 +83,7 @@ class TestDuplicateUI:
     def test_duplicate_strategies_logic(self):
         """Test duplicate removal strategies logic."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         strategies = DataProcessor.get_duplicate_removal_strategies(self.df_with_duplicates)
         
@@ -104,7 +105,7 @@ class TestDuplicateUI:
     def test_subset_duplicate_detection(self):
         """Test duplicate detection with column subsets."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         # Detect duplicates based on id and name only
         duplicate_info = DataProcessor.detect_duplicates(
@@ -132,7 +133,7 @@ class TestDuplicateUI:
     def test_column_analysis_logic(self):
         """Test column-wise duplicate analysis logic."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         duplicate_info = DataProcessor.detect_duplicates(self.df_with_duplicates)
         col_analysis = duplicate_info['column_analysis']
@@ -158,7 +159,7 @@ class TestDuplicateUI:
     def test_error_handling(self):
         """Test error handling in duplicate detection."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         # Test with invalid subset columns
         with pytest.raises(ValueError):
@@ -176,7 +177,7 @@ class TestDuplicateUI:
     def test_empty_dataframe_handling(self):
         """Test handling of empty DataFrames."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         empty_df = pd.DataFrame()
         
@@ -190,7 +191,7 @@ class TestDuplicateUI:
     def test_single_row_dataframe(self):
         """Test handling of single-row DataFrames."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         single_row_df = pd.DataFrame({
             'col1': [1],
@@ -210,7 +211,7 @@ class TestDuplicateUI:
     def test_all_identical_rows(self):
         """Test handling of DataFrames where all rows are identical."""
         
-        from core.data_processor import DataProcessor
+        from eda_local.core.data_processor import DataProcessor
         
         identical_df = pd.DataFrame({
             'col1': [1, 1, 1, 1],

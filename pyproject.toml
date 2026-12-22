@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eda-local"
+version = "0.1.1"
+description = "Explore and clean tabular data locally in your browser"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.69,<2", "pandas>=2.2,<4", "numpy>=1.26,<3",
+    "plotly>=6,<8", "scipy>=1.13,<2", "pyarrow>=16",
+    "openpyxl>=3.1.5", "xlrd>=2.0.1", "chardet>=5", "jinja2>=3.1"
+]
+
+[project.scripts]
+eda-local = "eda_local.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "streamlit>=1.69,<2"]
+
+[tool.setuptools.packages.find]
+include = ["eda_local*"]

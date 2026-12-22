@@ -8,8 +8,8 @@ import numpy as np
 from io import StringIO, BytesIO
 import json
 from unittest.mock import Mock, patch
-from core.data_processor import DataProcessor
-from core.models import Dataset
+from eda_local.core.data_processor import DataProcessor
+from eda_local.core.models import Dataset
 
 
 class TestDataProcessor:
@@ -80,7 +80,7 @@ Charlie,40,,70000"""
         assert is_valid == False
         assert "empty" in message.lower()
     
-    @patch('core.data_processor.pd.read_csv')
+    @patch('eda_local.core.data_processor.pd.read_csv')
     def test_load_csv_file(self, mock_read_csv):
         """Test CSV file loading."""
         # Setup mock
